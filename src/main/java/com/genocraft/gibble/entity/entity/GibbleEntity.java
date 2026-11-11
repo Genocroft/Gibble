@@ -1,5 +1,7 @@
 package com.genocraft.gibble.entity.entity;
 
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -21,7 +23,7 @@ public class GibbleEntity extends PathfinderMob {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new PanicGoal(this, 1D));
+        this.goalSelector.addGoal(1, new PanicGoal(this, 1.5D));
         this.goalSelector.addGoal(2, new RandomStrollGoal(this, 0.5D));
         this.goalSelector.addGoal(3, new TemptGoal(this, 1.5D, stack -> stack.is(Items.COCOA_BEANS), false));
         this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 5.0F));
@@ -42,10 +44,14 @@ public class GibbleEntity extends PathfinderMob {
                 if (this.getHealth() < getMaxHealth()) {
                     this.heal(4.0F);
                 }
+                this.level().addParticle(ParticleTypes.HEART,
+                    this.getX(), this.getY(), this.getZ(), 0,0,0);
 
+                if (!player.getAbilities().instabuild) {
+                    stack.shrink(1);
+                }
                 return InteractionResult.sidedSuccess(this.level().isClientSide);
             }
-
             return super.mobInteract(player, interaction);
         }
 }
