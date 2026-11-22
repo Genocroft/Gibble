@@ -15,7 +15,7 @@ public class  ModEntities {
 
     public static final Supplier<EntityType<GibbleEntity>> GIBBLE =
             ENTITY_TYPES.register("gibble", () -> EntityType.Builder.of(GibbleEntity::new, MobCategory.CREATURE)
-                    .sized(0.5f, 0.5f).build("gibble"));
+                    .sized(0.6f, 0.6f).build("gibble"));
 
     public static void register(IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);

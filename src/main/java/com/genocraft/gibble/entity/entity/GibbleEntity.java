@@ -21,10 +21,10 @@ public class GibbleEntity extends PathfinderMob {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new PanicGoal(this, 1D));
-        this.goalSelector.addGoal(2, new RandomStrollGoal(this, 0.5D));
+        this.goalSelector.addGoal(1, new PanicGoal(this, 2D));
+        this.goalSelector.addGoal(2, new LookAtPlayerGoal(this, Player.class, 5.0F));
         this.goalSelector.addGoal(3, new TemptGoal(this, 1.5D, stack -> stack.is(Items.COCOA_BEANS), false));
-        this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 5.0F));
+        this.goalSelector.addGoal(4, new RandomStrollGoal(this, 0.5D));
         this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
     }
 
@@ -41,11 +41,12 @@ public class GibbleEntity extends PathfinderMob {
             if (stack.is(Items.COCOA_BEANS)) {
                 if (this.getHealth() < getMaxHealth()) {
                     this.heal(4.0F);
+                    stack.shrink(1);
                 }
 
                 return InteractionResult.sidedSuccess(this.level().isClientSide);
             }
 
-            return super.mobInteract(player, interaction);
+            return InteractionResult.PASS;
         }
 }

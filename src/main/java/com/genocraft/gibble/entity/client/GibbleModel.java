@@ -1,6 +1,5 @@
 package com.genocraft.gibble.entity.client;
 
-
 import com.genocraft.gibble.entity.entity.GibbleEntity;
 import com.genocraft.gibble.gibble;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -18,40 +17,40 @@ public class GibbleModel<T extends GibbleEntity> extends HierarchicalModel<T> {
 	private final ModelPart Gibble;
 	private final ModelPart Torso;
 	private final ModelPart Antenna;
-	private final ModelPart Face;
+	private final ModelPart Eyes;
+	private final ModelPart Mouth;
 
 	public GibbleModel(ModelPart root) {
 		this.Gibble = root.getChild("Gibble");
 		this.Torso = this.Gibble.getChild("Torso");
 		this.Antenna = this.Gibble.getChild("Antenna");
-		this.Face = this.Gibble.getChild("Face");
+		this.Eyes = this.Gibble.getChild("Eyes");
+		this.Mouth = this.Gibble.getChild("Mouth");
 	}
 
 	public static LayerDefinition createBodyLayer() {
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition Gibble = partdefinition.addOrReplaceChild("Gibble", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+		PartDefinition Gibble = partdefinition.addOrReplaceChild("Gibble", CubeListBuilder.create(), PartPose.offset(0.0F, 17.9722F, 1.6333F));
 
-		PartDefinition Torso = Gibble.addOrReplaceChild("Torso", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+		PartDefinition Torso = Gibble.addOrReplaceChild("Torso", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -4.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F))
+		.texOffs(0, 16).addBox(-5.0F, -3.0F, -3.0F, 1.0F, 6.0F, 6.0F, new CubeDeformation(0.0F))
+		.texOffs(14, 16).addBox(4.0F, -3.0F, -3.0F, 1.0F, 6.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 2.0278F, -1.3667F));
 
-		PartDefinition Antenna = Gibble.addOrReplaceChild("Antenna", CubeListBuilder.create().texOffs(0, 16).addBox(-1.0F, -8.0F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(12, 21).addBox(-1.5F, -7.5F, -1.0F, 0.5F, 1.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(16, 21).addBox(1.0F, -7.5F, -1.0F, 0.5F, 1.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(9, 20).addBox(-0.5F, -8.5F, -0.5F, 1.0F, 0.5F, 1.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 16).addBox(-0.5F, -6.0F, -0.5F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -4.0F, 0.0F));
+		PartDefinition cube_r1 = Torso.addOrReplaceChild("cube_r1", CubeListBuilder.create().texOffs(14, 28).addBox(0.0F, -3.0F, -3.0F, 1.0F, 6.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, -5.0F, 0.0F, 1.5708F, 0.0F, 1.5708F));
 
-		PartDefinition cube_r1 = Antenna.addOrReplaceChild("cube_r1", CubeListBuilder.create().texOffs(18, 21).addBox(-1.0F, -1.5F, -1.0F, 0.5F, 1.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, -6.0F, -2.0F, 0.0F, 1.5708F, 0.0F));
+		PartDefinition cube_r2 = Torso.addOrReplaceChild("cube_r2", CubeListBuilder.create().texOffs(0, 28).addBox(0.0F, -3.0F, -3.0F, 1.0F, 6.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, 5.0F, 0.0F, 1.5708F, 0.0F));
 
-		PartDefinition cube_r2 = Antenna.addOrReplaceChild("cube_r2", CubeListBuilder.create().texOffs(8, 22).addBox(-1.5F, -1.5F, -1.0F, 0.5F, 1.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, -6.0F, 0.0F, 0.0F, 1.5708F, 0.0F));
+		PartDefinition Antenna = Gibble.addOrReplaceChild("Antenna", CubeListBuilder.create().texOffs(28, 16).addBox(-1.0F, -1.0F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.0F))
+		.texOffs(28, 20).addBox(-0.5F, 1.0F, -0.5F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -5.9722F, -1.3667F));
 
-		PartDefinition Face = Gibble.addOrReplaceChild("Face", CubeListBuilder.create().texOffs(12, 16).addBox(-1.0F, 1.42F, 0.0F, 2.0F, 1.0F, 0.0F, new CubeDeformation(0.0F))
-				.texOffs(14, 17).addBox(-2.0F, -2.58F, 0.0F, 1.5F, 1.0F, 0.0F, new CubeDeformation(0.0F))
-				.texOffs(16, 16).addBox(-2.0F, 0.42F, 0.0F, 1.0F, 1.0F, 0.0F, new CubeDeformation(0.0F))
-				.texOffs(12, 17).addBox(1.0F, 0.42F, 0.0F, 1.0F, 1.0F, 0.0F, new CubeDeformation(0.0F))
-				.texOffs(16, 17).addBox(1.0F, -2.58F, 0.0F, 1.5F, 1.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -3.42F, -4.1F));
+		PartDefinition Eyes = Gibble.addOrReplaceChild("Eyes", CubeListBuilder.create().texOffs(28, 24).addBox(1.0F, -1.0F, 0.0F, 1.0F, 1.0F, 0.0F, new CubeDeformation(0.0F))
+		.texOffs(28, 25).addBox(-3.0F, -1.0F, 0.0F, 1.0F, 1.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0278F, -5.6333F));
 
-		return LayerDefinition.create(meshdefinition, 32, 32);
+		PartDefinition Mouth = Gibble.addOrReplaceChild("Mouth", CubeListBuilder.create().texOffs(28, 23).addBox(-1.5F, -1.8333F, -6.8F, 2.0F, 1.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 3.8611F, 1.3667F));
+
+		return LayerDefinition.create(meshdefinition, 64, 64);
 	}
 
 	@Override
