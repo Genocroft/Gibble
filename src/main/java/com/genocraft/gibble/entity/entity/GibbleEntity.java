@@ -24,7 +24,7 @@ public class GibbleEntity extends PathfinderMob {
         this.goalSelector.addGoal(1, new PanicGoal(this, 2D));
         this.goalSelector.addGoal(2, new LookAtPlayerGoal(this, Player.class, 5.0F));
         this.goalSelector.addGoal(3, new TemptGoal(this, 1.5D, stack -> stack.is(Items.COCOA_BEANS), false));
-        this.goalSelector.addGoal(4, new RandomStrollGoal(this, 0.5D));
+        this.goalSelector.addGoal(4, new CustomMovementGoal(this, 10, 25, 0.5,  1));
         this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
     }
 
